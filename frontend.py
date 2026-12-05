@@ -1,5 +1,6 @@
 import os
 import time
+import user_actions as action
 
 def clear_display():
     """Clears terminal"""
@@ -18,4 +19,5 @@ def welcome_display():
     clear_display()
     
     print("\nStore Options\n") #For testing, remove after.
-    #TODO: func for product diplay.
+    action.display_products()
+    

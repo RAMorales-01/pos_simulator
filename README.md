@@ -11,7 +11,7 @@ The objective is to simulate a Point of Sale interaction using only the terminal
 * `user_actions.py` - Functions handling user inputs and interactive choices (work in progress).
 * `operations.py` - Math calculations, taxes, change, and payment-based discounts (work in progress).
 * `products.py` - Simulated product inventory and stock management (work in progress).
-* `cart.py` - Shopping cart logic to add, remove, or update selected items (work in progress).
+* `shopping_cart.py` - Shopping cart logic to add, remove, or update selected items (work in progress).
 * `receipts.py` - Handles the creation and formatting of `.txt` receipt files (work in progress).
 * `receipts_log/` - Directory where all generated `.txt` receipts will be stored (work in progress).
 

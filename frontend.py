@@ -18,33 +18,37 @@ def welcome_display():
     print("Welcome to your favorite online store! Now loading", end="", flush=True)
     
     for _ in range(3):
-        time.sleep(2)
+        time.sleep(1)
         print(".", end="", flush=True)
 
     time.sleep(1)
     clear_display()
     
-    store_front()#For testing
-
-def store_front():
-    """Shows to the user the store banner and currently available options"""
+def store_front() -> Front_Options:
+    """Show to the user the store banner and let choose actions(sort, display all and exit)"""
+    clear_display()
     print("=" * 50)
     print("****************** ONLINE STORE ******************")
     print("=" * 50)
 
-    print("\nWhat do you wish to do?\n")
+    print("\nPlease select an option.\n")
 
     for num, option in enumerate(Front_Options, start= 1):
         print(f"{num}- {option}")
-        time.sleep(1)
+        time.sleep(0.3)
 
-    choice = action.user_input_validation(input("\nSelect option: "), Front_Options)
+    raw_input = input("\nSelect option: ")
 
     #For testing
-    if choice == True:
-        print("\nUser input exist")
+    if action.user_input_validation(raw_input, Front_Options) == True:
+        selected_index = int(raw_input.strip()) - 1
+        return list(Front_Options)[selected_index]
     else:
-        print("\nUser input doesn't exist")
+        input("\n[!] Selected option is not valid. Press ENTER to go back and try again.")
+
+def inside_store():
+    """"""
+    pass
 
     
     

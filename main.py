@@ -15,8 +15,7 @@ def main():
         if user_action == front.Front_Options.EXIT:
             break
         else:
-            print("\nTest successful, continue to initial options(work in progress)\n")#For testing.
-            input("Press ENTER")#For testing.
+            front.store_initial_selections(user_action)
     
     clear_display()
     print("=" * 50)

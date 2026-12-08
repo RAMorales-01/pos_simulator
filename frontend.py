@@ -26,29 +26,37 @@ def welcome_display():
     
 def store_front() -> Front_Options:
     """Show to the user the store banner and let choose actions(sort, display all and exit)"""
-    clear_display()
-    print("=" * 50)
-    print("****************** ONLINE STORE ******************")
-    print("=" * 50)
+    while True:
+        clear_display()
+        print("=" * 50)
+        print("****************** ONLINE STORE ******************")
+        print("=" * 50)
 
-    print("\nPlease select an option.\n")
+        print("\nPlease select an option.\n")
 
-    for num, option in enumerate(Front_Options, start= 1):
-        print(f"{num}- {option}")
-        time.sleep(0.3)
+        for num, option in enumerate(Front_Options, start= 1):
+            print(f"{num}- {option}")
+            time.sleep(0.3)
 
-    raw_input = input("\nSelect option: ")
+        user_input = input("\nSelect option: ")
 
-    #For testing
-    if action.user_input_validation(raw_input, Front_Options) == True:
-        selected_index = int(raw_input.strip()) - 1
-        return list(Front_Options)[selected_index]
+        #For testing
+        if action.user_input_validation(user_input, Front_Options) == True:
+            selected_index = int(user_input.strip()) - 1
+            return list(Front_Options)[selected_index]#Temp list with the index of the selected enum
+        else:
+            input("\n[!] Selected option is not valid. Press ENTER to go back and try again.")
+
+def store_initial_selections(user_action):
+    """Aside from the option 'Exit store', initialize the store front options after validation"""
+    if user_action == Front_Options.ALL:
+        clear_display()
+        action.display_all_products()
+        input("\nPress ENTER to continue test\n")
     else:
-        input("\n[!] Selected option is not valid. Press ENTER to go back and try again.")
-
-def inside_store():
-    """"""
-    pass
+        clear_display()
+        print("TEST: User choosed sort")#For testing
+        input("\nPress ENTER to continue test\n")#For testing
 
     
     

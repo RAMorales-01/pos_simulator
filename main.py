@@ -12,10 +12,10 @@ def main():
     while True:
         user_action = front.store_front()
 
-        if user_action == front.Front_Options.EXIT:
+        if user_action == front.Main_Menu_Options.EXIT:
             break
         else:
-            front.store_initial_selections(user_action)
+            front.main_menu_selections(user_action)
     
     clear_display()
     print("=" * 50)

@@ -40,7 +40,6 @@ def store_front() -> Front_Options:
 
         user_input = input("\nSelect option: ")
 
-        #For testing
         if action.user_input_validation(user_input, Front_Options) == True:
             selected_index = int(user_input.strip()) - 1
             return list(Front_Options)[selected_index]#Temp list with the index of the selected enum
@@ -48,7 +47,7 @@ def store_front() -> Front_Options:
             input("\n[!] Selected option is not valid. Press ENTER to go back and try again.")
 
 def store_initial_selections(user_action):
-    """Aside from the option 'Exit store', initialize the store front options after validation"""
+    """Aside from the option 'Exit store', initialize the store front options after the validation"""
     if user_action == Front_Options.ALL:
         clear_display()
         action.display_all_products()

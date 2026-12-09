@@ -43,28 +43,26 @@ def display_all_products():
 
     print("=" * 55)
 
-def sort_by():
-    """Let the user select how to sort the products(type, price or stock)"""
-    while True:
-        print("Select the type of sorting for the available products")
-        print(f"\n{Sort_Type.TYPE}- Product Type | {Sort_Type.PRICE}- Product Price(lowest to highest) | {Sort_Type.STOCK}- Product Stock")
-        choice = input("Sort option: ")
+def sort_by(selected_sort_action):
+    """Takes the previous user choosen sorting action and direct it to the correct sort function"""
+    if selected_sort_action == Sort_Type.TYPE.value:
+        return display_products_by_type()
+    elif selected_sort_action == Sort_Type.PRICE.value:
+        return display_products_by_price()
+    else:
+        return display_products_by_stock()
 
-        try:
-            return Sort_Type(choice)
-        except ValueError:
-            print("\n[!] Selected choice not valid.")
-            input("Press ENTER to try go back and try again.")
-            clear_display()
-
-def display_products_by_type():
-    pass
+def display_products_by_type() -> str:
+    """Sorts all products by type(drink, snack or food)"""
+    return("TEST: Sorted products by 'type'")#For testing
 
 def display_products_by_price():
-    pass
+    """Sorts all products by price(from lowest to highest)"""
+    return("TEST: Sorted products by 'price'")#For testing
 
 def display_products_by_stock():
-    pass
+    """Sorts all products by stock(from highest to lowest)"""
+    return("TEST: Sorted products by 'stock'")#For testing
 
 sort_actions = {
     "1": display_products_by_type,

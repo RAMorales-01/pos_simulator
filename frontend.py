@@ -24,7 +24,7 @@ def welcome_display():
     utils.clear_display()
 
 def back_to():
-    """Show the user a small loading time"""
+    """Shows to the user a simulaton of small loading time"""
     print("\nGoing back to previous window. Please wait a moment", end="", flush=True)
     for _ in range(3):
         time.sleep(1)
@@ -63,9 +63,9 @@ def store_front() -> Main_Menu_Options:
 def main_menu_selections(user_action: Main_Menu_Options):
     """Routes the user based on main menu selection"""
     if user_action == Main_Menu_Options.ALL:
-        display_store_submenu(action.display_all_products)
+        display_store_submenu(action.display_products)
     else:
-        print("TEST: User choosed look for")#For testing
+        print("\nTEST: User choosed look for")#For testing
         input("\nPress ENTER to continue test\n")#For testing
 
 def display_store_submenu(current_view_func):
@@ -82,14 +82,12 @@ def display_store_submenu(current_view_func):
             display_sort_menu(current_view_func)
 
 def display_sort_menu(current_view_func):
-    """Display sorting options and passes the selected Enum directly to user_actions"""
+    """Display sorting options and updates the table view with sorted results"""
     while True:
         selected_action = ask_menu_option(action.Sorting_Actions, header_func=current_view_func)
         if selected_action == action.Sorting_Actions.BACK:
             back_to()
             break
         else:
-            result = action.sort_by(selected_action)
-            print("\n{result}")
-            input("Press ENTER to continue with the test")
-            break
+            sorted_list = action.sort_by(selected_action)
+            current_view_func = lambda: action.display_products(sorted_list)

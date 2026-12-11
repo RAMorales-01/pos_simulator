@@ -1,9 +1,6 @@
 import os
+import utils
 import frontend as front
-
-def clear_display():
-    """Clears terminal"""
-    os.system('cls' if os.name == 'nt' else 'clear')
 
 def main():
     """Begins the simulation for the POS"""
@@ -17,7 +14,7 @@ def main():
         else:
             front.main_menu_selections(user_action)
     
-    clear_display()
+    utils.clear_display()
     print("=" * 50)
     print("******************LEAVING STORE******************")
     print("=" * 50)

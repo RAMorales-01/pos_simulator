@@ -31,14 +31,13 @@ def sort_products_by_type() -> list[tuple[str, dict]]:
     """Sorts all products by type(drink, snack or food)"""
     return sorted(inv.products.items(), key=lambda item: item[1]["type"])
     
-
-def sort_products_by_price() -> str:
+def sort_products_by_price() -> list[tuple[str, dict]]:
     """Sorts all products by price(from lowest to highest)"""
-    return("\nTEST: Sorted products by 'price'\n")#For testing
+    return sorted(inv.products.items(), key=lambda item: item[1]['price'])
 
-def sort_products_by_stock() -> str:
+def sort_products_by_stock() -> list[tuple[str, dict]]:
     """Sorts all products by stock(from highest to lowest)"""
-    return("\nTEST: Sorted products by 'stock'\n")#For testing
+    return sorted(inv.products.items(), key=lambda item: item[1]["stock"], reverse=True)
 
 sort_actions = {
     Sorting_Actions.TYPE: sort_products_by_type,

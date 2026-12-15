@@ -27,15 +27,15 @@ def display_products(product_items=None):
 
     print("=" * 55)
 
-def look_for_products(selected_type: str) -> list[tuple[str, dict]]:
-    """Let the user look for a type(drink, snack or food) of product"""
-    my_products: list[tuple[str, dict]] = []
+def search_for_products(selected_type: str) -> list[tuple[str, dict]]:
+    """Let the user search for a type(drink, snack or food) of product"""
+    new_product_table: list[tuple[str, dict]] = []
 
     for key, value in inv.products.items():
-        if value["type"] == "drink":
-            my_products.append((key, value))
+        if value["type"] == selected_type:
+            new_product_table.append((key, value))
     
-    return my_products
+    return new_product_table
 
 def sort_products_by_type() -> list[tuple[str, dict]]:
     """Sorts all products by type(drink, snack or food)"""

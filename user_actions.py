@@ -27,6 +27,16 @@ def display_products(product_items=None):
 
     print("=" * 55)
 
+def look_for_products(selected_type: str) -> list[tuple[str, dict]]:
+    """Let the user look for a type(drink, snack or food) of product"""
+    my_products: list[tuple[str, dict]] = []
+
+    for key, value in inv.products.items():
+        if value["type"] == "drink":
+            my_products.append((key, value))
+    
+    return my_products
+
 def sort_products_by_type() -> list[tuple[str, dict]]:
     """Sorts all products by type(drink, snack or food)"""
     return sorted(inv.products.items(), key=lambda item: item[1]["type"])

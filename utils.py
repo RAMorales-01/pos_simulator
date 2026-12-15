@@ -18,4 +18,11 @@ def validate_menu_choice(user_input: str, enum_menu: type[Enum]) -> bool:
     else:
         return True
 
+def validate_look_for_input(user_input: str, enum_list_prod_types: type[Enum]) -> bool:
+    """Validates user input matches the given enum product type list"""
+    clean_input = user_input.lower().strip()
+    for product_type in enum_list_prod_types:
+        if clean_input == product_type.value:
+            return True
     
+    return False

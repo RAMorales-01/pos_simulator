@@ -13,6 +13,11 @@ class Submenu_Options(StrEnum):
     SORT = "Sort products"
     BACK = "Go back to store front"
 
+class Product_Types(StrEnum):
+    TYPE_1 = "drink"
+    TYPE_2 = "snack"
+    TYPE_3 = "food"
+
 def welcome_display():
     """Landing display, welcomes the user"""
     utils.clear_display()
@@ -38,6 +43,8 @@ def ask_menu_option(menu_enum: type[StrEnum], header_func=None) -> StrEnum:
         if header_func:
             header_func()
         
+        print("")
+
         for num, option in enumerate(options, start=1):
             print(f"{num}- {option}")
             time.sleep(0.3)
@@ -49,12 +56,33 @@ def ask_menu_option(menu_enum: type[StrEnum], header_func=None) -> StrEnum:
         else:
              input("\n[!] Selected option is not valid. Press ENTER to go back and try again.")
 
+def ask_porduct_type(prod_type_enum: type[StrEnum], header_func=None):
+    selected_type = ""
+    while True:
+        utils.clear_display()
+        if header_func:
+            header_func()
+
+        print("\nPlease enter one of the next displayed type of product you wish to look for\n")
+
+        for product_type in Product_Types:
+            print(f"[{product_type.value}]", end=" ", flush=True)
+            time.sleep(0.5)
+
+        print()
+
+        user_input = input("\nlook for: ")
+        if utils.validate_look_for_input(user_input, prod_type_enum):
+            selected_type = user_input.lower().strip()
+            return selected_type
+        else:
+            input("\n[!] Input: 'type of product' not valid. Press ENTER to go back and try again.")
+
 def print_store_banner():
     """Prints the main store banner"""
     print("=" * 50)
     print("****************** ONLINE STORE ******************")
     print("=" * 50)
-    print("\nPlease select an option.\n")
     
 def store_front() -> Main_Menu_Options:
     """Show to the main menu and returns the selected Main_Menu_Options"""
@@ -65,8 +93,13 @@ def main_menu_selections(user_action: Main_Menu_Options):
     if user_action == Main_Menu_Options.ALL:
         display_store_submenu(action.display_products)
     else:
-        print("\nTEST: User choosed look for")#For testing
-        input("\nPress ENTER to continue test\n")#For testing
+        look_for_menu()
+
+def look_for_menu():
+    """Displays a table of the looked product type"""
+    selected_type = ask_porduct_type(Product_Types, print_store_banner)
+    action.display_products(action.look_for_products(selected_type))
+    input("\nPress ENTER to continue TEST")#For testing
 
 def display_store_submenu(current_view_func):
     """Displays submenu for: add, sort and back options"""

@@ -7,13 +7,15 @@ The objective is to simulate a Point of Sale interaction using only the terminal
 ## Project Structure
 
 * `main.py` - Main entry point and primary loop of the program (completed for now).
-* `frontend.py` - Terminal user interface, menus, and formatted displays (completed for now).
-* `user_actions.py` - Functions handling user inputs and interactive choices (completed for now).
-* `operations.py` - Math calculations, taxes, change, and payment-based discounts (work in progress).
+* `frontend.py` - Terminal user interface, menus, and formatted displays (work in process).
+* `utils.py` - Functions handling user inputs, print information and message prompts (work in process).
+* `pos_enums.py` - Contains all enum used as choices for the user across the program runtime (work in process) 
+* `user_actions.py` - Functions handling user selected actions like filtering information (work in process).
+* `operations.py` - Math calculations, taxes, change, and payment-based discounts (in standby).
 * `products.py` - Simulated product inventory and stock management (completed for now).
-* `shopping_cart.py` - Shopping cart logic to add, remove, or update selected items (work in progress).
-* `receipts.py` - Handles the creation and formatting of `.txt` receipt files (work in progress).
-* `receipts_log/` - Directory where all generated `.txt` receipts will be stored (work in progress).
+* `shopping_cart.py` - Shopping cart logic to add, remove, or update selected items (completed for now).
+* `receipts.py` - Handles the creation and formatting of `.txt` receipt files (in standby).
+* `receipts_log/` - Directory where all generated `.txt` receipts will be stored (in standby).
 
 ## Receipt Format (`.txt`)
 

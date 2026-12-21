@@ -1,17 +1,10 @@
 import utils
-import frontend as front
+import frontend as user_interaction
 
 def main():
     """Begins the simulation for the POS"""
-    front.welcome_display()
-    
-    while True:
-        user_action = front.store_front()
-
-        if user_action == front.Main_Menu_Options.EXIT:
-            break
-        else:
-            front.main_menu_selections(user_action)
+    user_interaction.welcome_display()
+    user_interaction.store_front()
     
     utils.clear_display()
     print("=" * 50)

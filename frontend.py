@@ -1,4 +1,5 @@
 import time
+from enum import StrEnum
 import pos_enums as selection
 import utils
 
@@ -54,7 +55,7 @@ def main_store_menu():
     while True:
         utils.clear_display()
 
-        main_menu_options = utils.render_current_view(selection.Store_Main_Menu, utils.display_product_table)
+        main_menu_options = utils.render_current_view(selection.Store_Main_Menu, utils.print_product_table)
 
         if main_menu_options == selection.Store_Main_Menu.BACK:
             break
@@ -77,19 +78,33 @@ def filter_submenu():
     """Displays filter/sort submenu for the store products table"""
     while True:
         utils.clear_display()
-        
-        filter_menu_options = utils.render_current_view(selection.Filter_Submenu, utils.print_product_types(utils.get_product_types()))
+
+        filter_menu_options = utils.render_current_view(selection.Filter_Submenu, filter_banners)
 
         if filter_menu_options == selection.Filter_Submenu.BACK:
             break
-        elif filter_menu_options == selection.Filter_Submenu.TYPE or filter_menu_options == selection.Filter_Submenu.PRICE or filter_menu_options == selection.Filter_Submenu.STOCK:
+        elif filter_menu_options == selection.Filter_Submenu.TYPE:
             #For testing, remove after.
-            print("\nUser choosed filter by (type, price or stock)")
+            print("\nUser choosed filter by type")
+            input("Press ENTER to keep testing")
+        elif filter_menu_options == selection.Filter_Submenu.PRICE:
+            #For testing, remove after.
+            print("\nUser choosed filter by price")
+            input("Press ENTER to keep testing")
+        elif filter_menu_options == selection.Filter_Submenu.STOCK:
+            #For testing, remove after.
+            print("\nUser choosed filter by stock")
             input("Press ENTER to keep testing")
         else:
             utils.not_valid_prompt_message()
     
     back_display()
+
+def filter_banners():
+    """Displays to the user all banners and information for filtering the products"""
+    utils.print_product_types(utils.get_product_types())
+    utils.print_price_message()
+    utils.print_stock_message()
 
 
         

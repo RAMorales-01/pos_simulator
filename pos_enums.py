@@ -19,5 +19,4 @@ class Filter_Submenu(StrEnum):
     TYPE = "Filter by category"
     PRICE = "Filter by price"
     STOCK = "Filter by stock"
-    ALL = "Show all products"
     BACK = "Back to main menu"

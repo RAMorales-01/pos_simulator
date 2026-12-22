@@ -24,7 +24,7 @@ def render_current_view(menu_options: type[StrEnum], header_func=None) -> StrEnu
     if user_choice:
         return user_choice
 
-def display_product_table(filtered_products=None):
+def print_product_table(filtered_products=None):
     """Displays to the user the product table, if no list is passed diplays all products in the store"""
     if filtered_products == None:
         filtered_products = table.all_products.items()
@@ -63,6 +63,21 @@ def print_product_types(types: list):
     
     print("")
 
+def print_price_message():
+    """Helper method, prints intructions for the user on how sorting products by price range works"""
+    time.sleep(0.8)
+    print("\nSearch products by price range: ")
+    print("=" * 55)
+    print("To filter by price range user must type the max price range.")
+    print("[!]NOTE: Price range cannot be a negative value or zero.")
+
+def print_stock_message():
+    """Helper method, prints instructions for the user on how sorting products by stock quantity works"""
+    time.sleep(0.8)
+    print("\nSearch products by stock quantity: ")
+    print("=" * 55)
+    print("Sort from more stock to less or less to more\n")
+
 def enumerate_enum_options(menu_options: type[StrEnum]):
     """Func to enumerate and display the passed enum as selectable options for the user"""
     current_options = list(menu_options)
@@ -81,6 +96,7 @@ def not_valid_prompt_message():
 def get_user_input(prompt: str, user_input: str) -> str:
     """Prompts user for input for a selectable option in a menu"""
     print(f"\n{prompt}")
+    time.sleep(0.5)
 
     return input(user_input).strip().lower()
 

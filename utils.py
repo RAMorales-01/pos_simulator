@@ -76,7 +76,9 @@ def print_stock_message():
     time.sleep(0.8)
     print("\nSearch products by stock quantity: ")
     print("=" * 55)
-    print("Sort from more stock to less or less to more\n")
+    print("Sort from:")
+    print("-Less to more stock")
+    print("-more to less stock")
 
 def enumerate_enum_options(menu_options: type[StrEnum]):
     """Func to enumerate and display the passed enum as selectable options for the user"""
@@ -113,7 +115,9 @@ def validate_menu_choice(user_input: str, menu_options: type[StrEnum]) -> bool:
         return True
 
 def ask_menu_option(menu_options: type[StrEnum]) -> StrEnum:
-    """Manages that user input falls between the passed enum options"""
+    """
+    Manages that user input falls between the passed enum options.
+    """
     current_options = list(menu_options)
 
     user_input = get_user_input("\nPlease select one option", ": ")
@@ -121,6 +125,30 @@ def ask_menu_option(menu_options: type[StrEnum]) -> StrEnum:
     if validate_menu_choice(user_input, menu_options):
         selected_option_index = int(user_input) - 1
         return current_options[selected_option_index]
+
+def ask_type_filter():
+    """
+    TODO: filter prducts by type list
+    """
+
+def validate_type_input(user_input: str) -> bool:
+    """
+    Using func get_product_types as helper method, this func validates that the user input for 
+    'filter by type of product' 
+    matches with the dictionary that contains all products sold by the store.
+    """
+    clean_input = user_input.strip().lower()
+
+    product_categories_list = get_product_types()
+
+    for prod_type in product_categories_list:
+        if prod_type == clean_input:
+            return True
+        else:
+            return False
+
+
+
 
         
 

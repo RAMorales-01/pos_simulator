@@ -20,3 +20,7 @@ class Filter_Submenu(StrEnum):
     PRICE = "Filter by price"
     STOCK = "Filter by stock"
     BACK = "Back to main menu"
+
+class Inside_Filtering_option(StrEnum):
+    ADD = "Add products to shopping cart"
+    MAIN = "Back to main menu"

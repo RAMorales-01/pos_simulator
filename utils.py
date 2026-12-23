@@ -2,6 +2,7 @@ import os
 import time
 from enum import StrEnum
 import products as table
+import user_actions as action
 
 """
 This module contains functions for several actions that repeat across the program run time
@@ -90,9 +91,9 @@ def enumerate_enum_options(menu_options: type[StrEnum]):
         print(f"{number}- {option}")
         time.sleep(0.5)
     
-def not_valid_prompt_message():
+def not_valid_prompt_message(prompt_message: str):
     """Displays to the user a message for the selection of an invalid or non existing option"""
-    print("\n[!][INVALID] What you selected is not among the presented options.")
+    print(prompt_message)
     input("************ Press ENTER to go back and try again. ************")
 
 def get_user_input(prompt: str, user_input: str) -> str:
@@ -116,7 +117,7 @@ def validate_menu_choice(user_input: str, menu_options: type[StrEnum]) -> bool:
 
 def ask_menu_option(menu_options: type[StrEnum]) -> StrEnum:
     """
-    Manages that user input falls between the passed enum options.
+    Manages that user input matches the passed enum options.
     """
     current_options = list(menu_options)
 
@@ -126,11 +127,19 @@ def ask_menu_option(menu_options: type[StrEnum]) -> StrEnum:
         selected_option_index = int(user_input) - 1
         return current_options[selected_option_index]
 
-def ask_type_filter():
+def ask_type_filter() -> list[tuple[str, dict]]:
     """
-    TODO: filter prducts by type list
+    Manages that user input matches the product categories inside the dictionary. 
     """
+    user_input = get_user_input("\nEnter what category of products you whish to look for", "Search for: ")
+    is_valid = validate_type_input(user_input)
 
+    if is_valid:
+        selected_product_category_list = action.filter_product_table()
+        return selected_product_category_list
+    else:
+        return not_valid_prompt_message("\n[!][INVALID] product input is not a category in the store.")
+    
 def validate_type_input(user_input: str) -> bool:
     """
     Using func get_product_types as helper method, this func validates that the user input for 

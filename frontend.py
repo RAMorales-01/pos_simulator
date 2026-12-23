@@ -1,5 +1,4 @@
 import time
-from enum import StrEnum
 import pos_enums as selection
 import utils
 
@@ -46,7 +45,7 @@ def store_front():
         elif opening_menu_option == selection.Store_Banner_Menu.ENTER:
             main_store_menu()
         else:
-            utils.not_valid_prompt_message()
+            utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
     
     back_display()
 
@@ -70,7 +69,7 @@ def main_store_menu():
             print("\nUser choosed proceed with payment")
             input("Press ENTER to keep testing")
         else:
-            utils.not_valid_prompt_message()
+            utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
 
     back_display()
 
@@ -84,9 +83,7 @@ def filter_submenu():
         if filter_menu_options == selection.Filter_Submenu.BACK:
             break
         elif filter_menu_options == selection.Filter_Submenu.TYPE:
-            #For testing, remove after.
-            print("\nUser choosed filter by type")
-            input("Press ENTER to keep testing")
+            display_filtered_action(utils.ask_type_filter())
         elif filter_menu_options == selection.Filter_Submenu.PRICE:
             #For testing, remove after.
             print("\nUser choosed filter by price")
@@ -96,7 +93,7 @@ def filter_submenu():
             print("\nUser choosed filter by stock")
             input("Press ENTER to keep testing")
         else:
-            utils.not_valid_prompt_message()
+            utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
     
     back_display()
 
@@ -105,6 +102,26 @@ def filter_banners():
     utils.print_product_types(utils.get_product_types())
     utils.print_price_message()
     utils.print_stock_message()
+
+def display_filtered_action(filtered_products_table):
+    """
+    """
+    while True:
+        user_action = utils.render_current_view(selection.Inside_Filtering_option, filtered_products_table)
+
+        if user_action == selection.Inside_Filtering_option.MAIN:
+            main_store_menu()
+            break
+        elif user_action == selection.Inside_Filtering_option.ADD:
+            #For testing, remove after.
+            print("\nUser choosed add product to shopping cart")
+            input("Press ENTER to keep testing")
+        else:
+            utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
+
+    back_display()
+            
+    
 
 
         

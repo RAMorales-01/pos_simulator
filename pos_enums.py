@@ -16,9 +16,9 @@ class Store_Main_Menu(StrEnum):
     BACK = "Back to store front"
 
 class Filter_Submenu(StrEnum):
-    TYPE = "Filter by category"
-    PRICE = "Filter by price"
-    STOCK = "Filter by stock"
+    TYPE = "Search by category"
+    PRICE = "Search by price"
+    STOCK = "Search by stock"
     BACK = "Back to main menu"
 
 class Inside_Filtering_option(StrEnum):

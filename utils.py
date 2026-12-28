@@ -175,8 +175,8 @@ def validate_type_input(user_input: str) -> bool:
     for prod_type in product_categories_list:
         if prod_type == clean_input:
             return True
-        else:
-            return False
+    
+    return False
 
 
 

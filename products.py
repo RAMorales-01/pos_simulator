@@ -3,21 +3,21 @@ Simulates a database for the store products.
 """
 all_products = {
     'P01': {
+                'name': 'pringles',
+                'price': 1.00,
+                'type': 'snack',
+                'stock': 8    
+            },
+    'P02': {
                 'name': 'coca-cola',
                 'price': 1.50,
                 'type': 'drink',
                 'stock': 10
             },
-    'P02': {
-                'name': 'pringles',
-                'price': 1.00,
-                'type': 'snack',
-                'stock': 8
-            },
     'P03': {
                 'name': 'steak',
                 'price': 10.00,
-                'type': 'fresh food',
+                'type': 'fresh',
                 'stock': 6
             },
     'P04': {
@@ -35,7 +35,7 @@ all_products = {
     'P07': {
                 'name': 'chicken',
                 'price': 5.75,
-                'type': 'fresh food',
+                'type': 'fresh',
                 'stock': 18
             },
     'P08': {
@@ -53,7 +53,7 @@ all_products = {
     'P10': {
                 'name': 'canned tomatos',
                 'price': 2.99,
-                'type': 'canned food',
+                'type': 'canned',
                 'stock': 50
             },
     'P11': {
@@ -95,7 +95,7 @@ all_products = {
     'P17': {
                 'name': 'red beans',
                 'price': 1.39,
-                'type': 'canned food',
+                'type': 'canned',
                 'stock': 56
             },
     'P18': {
@@ -113,7 +113,7 @@ all_products = {
     'P20': {
                 'name': 'fish',
                 'price': 6.99,
-                'type': 'fresh food',
+                'type': 'fresh',
                 'stock': 5    
             }
 }

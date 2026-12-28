@@ -23,4 +23,4 @@ class Filter_Submenu(StrEnum):
 
 class Inside_Filtering_option(StrEnum):
     ADD = "Add products to shopping cart"
-    MAIN = "Back to main menu"
+    FILTERS = "Back to filtering options"

@@ -2,7 +2,9 @@ import utils
 import frontend as user_interaction
 
 def main():
-    """Begins the simulation for the POS"""
+    """
+    Begins the simulation for the POS.
+    """
     user_interaction.welcome_display()
     user_interaction.store_front()
     

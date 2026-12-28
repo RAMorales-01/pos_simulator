@@ -8,13 +8,17 @@ and messages or prompts for the user to interact.
 """
 
 def store_banner():
-    """Prints the store banner over the main menu"""
+    """
+    Prints the store banner over the main menu.
+    """
     print("=" * 55)
     print("******************** ONLINE STORE ********************")
     print("=" * 55)
 
 def welcome_display():
-    """Only displays a welcome message at the begining of the program"""
+    """
+    Only displays a welcome message at the begining of the program.
+    """
     utils.clear_display()
     print("Welcome to our online store! Now loading", end="", flush=True)
 
@@ -26,7 +30,9 @@ def welcome_display():
     utils.clear_display()
 
 def back_display():
-    """Display to the user a small message for going back to previous window and simulates a small loading time"""
+    """
+    Display to the user a small message for going back to previous window and simulates a small loading time.
+    """
     print("\nPlease wait a moment, loading", end="", flush=True)
     
     for _ in range(3):
@@ -34,7 +40,9 @@ def back_display():
         print(".", end="", flush=True)
 
 def store_front():
-    """Displays initial window(store banner) after the welcome message"""
+    """
+    Displays initial window(store banner) after the welcome message.
+    """
     while True:
         utils.clear_display()
 
@@ -50,7 +58,9 @@ def store_front():
     back_display()
 
 def main_store_menu():
-    """Displays store main menu after user selects 'enter store' option in store front"""
+    """
+    Displays store main menu after user selects 'enter store' option in store front.
+    """
     while True:
         utils.clear_display()
 
@@ -74,7 +84,9 @@ def main_store_menu():
     back_display()
 
 def filter_submenu():
-    """Displays filter/sort submenu for the store products table"""
+    """
+    Displays filter/sort submenu for the store products table.
+    """
     while True:
         utils.clear_display()
 
@@ -83,7 +95,8 @@ def filter_submenu():
         if filter_menu_options == selection.Filter_Submenu.BACK:
             break
         elif filter_menu_options == selection.Filter_Submenu.TYPE:
-            display_filtered_action(utils.ask_type_filter())
+            filtered_product_table = utils.ask_type_filter()
+            display_filtered_action(filtered_product_table)
         elif filter_menu_options == selection.Filter_Submenu.PRICE:
             #For testing, remove after.
             print("\nUser choosed filter by price")
@@ -98,19 +111,23 @@ def filter_submenu():
     back_display()
 
 def filter_banners():
-    """Displays to the user all banners and information for filtering the products"""
+    """
+    Displays to the user all banners and information for filtering the products
+    """
     utils.print_product_types(utils.get_product_types())
     utils.print_price_message()
     utils.print_stock_message()
 
 def display_filtered_action(filtered_products_table):
     """
+    Displays to the user the filtered product table by choosen category(drink, candy, canned food and so on).
     """
     while True:
-        user_action = utils.render_current_view(selection.Inside_Filtering_option, filtered_products_table)
+        utils.clear_display()
 
-        if user_action == selection.Inside_Filtering_option.MAIN:
-            main_store_menu()
+        user_action = utils.render_current_view(selection.Inside_Filtering_option, utils.print_product_table(filtered_products_table))
+
+        if user_action == selection.Inside_Filtering_option.FILTERS:
             break
         elif user_action == selection.Inside_Filtering_option.ADD:
             #For testing, remove after.

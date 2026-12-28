@@ -10,7 +10,9 @@ def filter_product_table():
     pass
 
 def sort_by_type(selected_type: str) -> list[tuple[str, dict]]:
-    """Filters product table by the 'type' value of the products(drink, snack, candy and so on)"""
+    """
+    Filters product table by the 'type' value of the products(drink, snack, candy and so on).
+    """
     filtered_table: list[tuple[str, dict]] = []
 
     for key, value in table.all_products.items():

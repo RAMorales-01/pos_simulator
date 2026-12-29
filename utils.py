@@ -178,7 +178,28 @@ def validate_type_input(user_input: str) -> bool:
     
     return False
 
+def validate_prod_id(pord_id_input: str) -> bool:
+    """
+    Validates that the user input for the product id matches with the id inside the dictionary.
+    """
+    for key in table.all_products:
+        if key == pord_id_input:
+            return True
 
+    return False 
+
+def validate_prod_stock(prod_id: str, prod_quantity_input: str) -> bool:
+    """
+    Validates that the user input for the quantity of the choosen product 
+    does not exceed the selected product stock.
+    """
+    selected_quantity = int(prod_quantity_input)
+    product_stock = table.all_products[prod_id]["stock"]
+
+    if selected_quantity <= product_stock and selected_quantity > 0:
+        return True
+    else:
+        return False
 
 
         

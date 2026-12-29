@@ -20,3 +20,10 @@ def sort_by_type(selected_type: str) -> list[tuple[str, dict]]:
             filtered_table.append((key, value))
 
     return filtered_table 
+
+def add_to_cart(selected_prod_id: str):
+    """
+    Adds products to the shopping cart by product id
+    """
+    
+    pass

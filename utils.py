@@ -116,12 +116,12 @@ def not_valid_prompt_message(prompt_message: str):
 
 def get_user_input(prompt: str, user_input: str) -> str:
     """
-    Prompts user for input for a selectable option in a menu
+    Prompts user for input in a menu.
     """
     print(f"\n{prompt}")
     time.sleep(0.5)
 
-    return input(user_input).strip().lower()
+    return input(user_input).strip().lower()  
 
 def validate_menu_choice(user_input: str, menu_options: type[StrEnum]) -> bool:
     """
@@ -178,6 +178,36 @@ def validate_type_input(user_input: str) -> bool:
     
     return False
 
+def ask_add_product_shopping_cart():
+    """
+    Manages the procedure of adding a product o the shopping cart.
+    """
+    selected_prod_id = get_user_input("To add a product to the shopping cart enter product id", "Prod ID: ")
+    id_is_valid = validate_prod_id(selected_prod_id)
+
+    if id_is_valid:
+        prod_input_quantity = get_user_input("Select how many of this product you whish to add to the shopping cart", "Add: ")
+        selected_quantity = validate_integer_input(prod_input_quantity)
+        qty_is_valid = validate_prod_stock(selected_quantity)
+
+        if qty_is_valid:
+            action.add_to_cart(selected_prod_id, selected_quantity)
+        else:
+            not_valid_prompt_message("\n[!][INVALID] quantity cannot exceed stock and cannot be '0'.")
+    else:
+        not_valid_prompt_message("\n[!][INVALID] product id does not match any id in the store.")
+
+    
+def validate_integer_input(user_input: str) -> int:
+    """
+    Validates that the user input is an integer number.
+    """
+    if not user_input.isdigit():
+        return not_valid_prompt_message("\n[!][INVALID] quantity must be an integer number.")
+    else:
+        selected_quantity = int(user_input)
+        return selected_quantity  
+
 def validate_prod_id(pord_id_input: str) -> bool:
     """
     Validates that the user input for the product id matches with the id inside the dictionary.
@@ -188,12 +218,11 @@ def validate_prod_id(pord_id_input: str) -> bool:
 
     return False 
 
-def validate_prod_stock(prod_id: str, prod_quantity_input: str) -> bool:
+def validate_prod_stock(prod_id: str, selected_quantity: int) -> bool:
     """
     Validates that the user input for the quantity of the choosen product 
     does not exceed the selected product stock.
     """
-    selected_quantity = int(prod_quantity_input)
     product_stock = table.all_products[prod_id]["stock"]
 
     if selected_quantity <= product_stock and selected_quantity > 0:

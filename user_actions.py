@@ -21,9 +21,8 @@ def sort_by_type(selected_type: str) -> list[tuple[str, dict]]:
 
     return filtered_table 
 
-def add_to_cart(selected_prod_id: str):
+def add_to_cart(selected_prod_id: str, selected_quantity: int):
     """
     Adds products to the shopping cart by product id
     """
-    
-    pass
+    #TODO: Implement code to add to the shopping cart.

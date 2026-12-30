@@ -26,14 +26,28 @@ def add_to_cart(selected_prod_id: str, selected_quantity: int):
     """
     Adds products to the shopping cart by product id
     """
-    add_to.cart['Product ID'] = selected_prod_id
-    add_to.cart['Name'] = table.all_products[selected_prod_id]['name']
-    add_to.cart['Price'] = table.all_products[selected_prod_id]['price']
-    add_to.cart['Qty'] = selected_quantity
+    add_to.cart[selected_prod_id] = {
+                'name': table.all_products[selected_prod_id]['name'],
+                'price': table.all_products[selected_prod_id]['price'],
+                'qty': selected_quantity    
+    }
 
     #For testing, remove after.
-    print(f"\n{add_to.cart['Product ID']}")
-    print(f"{add_to.cart['Name']}")
-    print(f"{add_to.cart['Price']}")
-    print(f"{add_to.cart['Qty']}")
-    input("Press ENTER to continue testing")
+    display_shopping_cart_contents()
+
+def display_shopping_cart_contents():
+    """
+    Let the user see the current contents of his/her shopping cart
+    during the runtime of the program.
+    """
+    print("\nShopping cart contents:")
+
+    for product_id, info in add_to.cart.items():
+        name = info['name'].capitalize()
+        price = f"{info['price']:.2f}"
+        qty = info['qty']
+        print(f"ID: {product_id:<4} | Product: {name:<16} | ${price:<6}(P/U) | Qty: {qty:<6}")
+        print("=" * 65)
+
+    input("\nPress Enter to continue shopping.")
+

@@ -131,8 +131,7 @@ def display_filtered_action(filtered_products_table):
             break
         elif user_action == selection.Inside_Filtering_option.ADD:
             #For testing, remove after.
-            print("\nUser choosed add product to shopping cart")
-            input("Press ENTER to keep testing")
+            utils.ask_add_product_shopping_cart()
         else:
             utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
 

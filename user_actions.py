@@ -1,5 +1,6 @@
 import pos_enums  as selection
 import products as table
+import shopping_cart as add_to
 
 """ 
 This module contains all actions the user can do across the program, from filtering the product
@@ -25,4 +26,14 @@ def add_to_cart(selected_prod_id: str, selected_quantity: int):
     """
     Adds products to the shopping cart by product id
     """
-    #TODO: Implement code to add to the shopping cart.
+    add_to.cart['Product ID'] = selected_prod_id
+    add_to.cart['Name'] = table.all_products[selected_prod_id]['name']
+    add_to.cart['Price'] = table.all_products[selected_prod_id]['price']
+    add_to.cart['Qty'] = selected_quantity
+
+    #For testing, remove after.
+    print(f"\n{add_to.cart['Product ID']}")
+    print(f"{add_to.cart['Name']}")
+    print(f"{add_to.cart['Price']}")
+    print(f"{add_to.cart['Qty']}")
+    input("Press ENTER to continue testing")

@@ -69,7 +69,6 @@ def print_product_types(types: list):
     print("=" * 55)
 
     for prod_type in types:
-        time.sleep(0.5)
         print(f"[{prod_type}]", end=" ", flush=True)
     
     print("")
@@ -78,7 +77,6 @@ def print_price_message():
     """
     Helper method, prints intructions for the user on how sorting products by price range works
     """
-    time.sleep(0.8)
     print("\nSearch products by price range: ")
     print("=" * 55)
     print("To filter by price range user must type the max price range.")
@@ -88,7 +86,6 @@ def print_stock_message():
     """
     Helper method, prints instructions for the user on how sorting products by stock quantity works
     """
-    time.sleep(0.8)
     print("\nSearch products by stock quantity: ")
     print("=" * 55)
     print("Sort from:")
@@ -188,7 +185,7 @@ def ask_add_product_shopping_cart():
     if id_is_valid:
         prod_input_quantity = get_user_input("Select how many of this product you whish to add to the shopping cart", "Add: ")
         selected_quantity = validate_integer_input(prod_input_quantity)
-        qty_is_valid = validate_prod_stock(selected_quantity)
+        qty_is_valid = validate_prod_stock(selected_prod_id, selected_quantity)
 
         if qty_is_valid:
             action.add_to_cart(selected_prod_id, selected_quantity)

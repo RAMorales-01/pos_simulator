@@ -7,9 +7,6 @@ This module contains all actions the user can do across the program, from filter
 table to add products to the shopping cart.
 """
 
-def filter_product_table():
-    pass
-
 def sort_by_type(selected_type: str) -> list[tuple[str, dict]]:
     """
     Filters product table by the 'type' value of the products(drink, snack, candy and so on).
@@ -31,9 +28,6 @@ def add_to_cart(selected_prod_id: str, selected_quantity: int):
                 'price': table.all_products[selected_prod_id]['price'],
                 'qty': selected_quantity    
     }
-
-    #For testing, remove after.
-    display_shopping_cart_contents()
 
 def display_shopping_cart_contents():
     """

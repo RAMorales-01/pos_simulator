@@ -1,6 +1,7 @@
 import time
 import pos_enums as selection
 import utils
+import user_actions as action
 
 """
 This module contains all functions that display to the user information, menus for interaction 
@@ -95,8 +96,13 @@ def filter_submenu():
         if filter_menu_options == selection.Filter_Submenu.BACK:
             break
         elif filter_menu_options == selection.Filter_Submenu.TYPE:
-            filtered_product_table = utils.ask_type_filter()
-            display_filtered_action(filtered_product_table)
+            valid_category = utils.ask_type_filter()
+            
+            if valid_category[0]:
+                display_filtered_action(action.sort_by_type(valid_category[1]))
+            elif valid_category[0]:
+                print(valid_category[1])
+
         elif filter_menu_options == selection.Filter_Submenu.PRICE:
             #For testing, remove after.
             print("\nUser choosed filter by price")
@@ -132,6 +138,8 @@ def display_filtered_action(filtered_products_table):
         elif user_action == selection.Inside_Filtering_option.ADD:
             #For testing, remove after.
             utils.ask_add_product_shopping_cart()
+        elif user_action == selection.Inside_Filtering_option.DISPLAY:
+            action.display_shopping_cart_contents()
         else:
             utils.not_valid_prompt_message("\n[!][INVALID] What you selected is not among the presented options.")
 

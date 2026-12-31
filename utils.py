@@ -146,7 +146,7 @@ def ask_menu_option(menu_options: type[StrEnum]) -> StrEnum:
         selected_option_index = int(user_input) - 1
         return current_options[selected_option_index]
 
-def ask_type_filter() -> list[tuple[str, dict]]:
+def ask_type_filter() -> tuple[bool, str]:
     """
     Manages that user input matches the product categories inside the dictionary. 
     """
@@ -154,10 +154,9 @@ def ask_type_filter() -> list[tuple[str, dict]]:
     is_valid = validate_type_input(user_input)
 
     if is_valid:
-        selected_product_category_list = action.sort_by_type(user_input)
-        return selected_product_category_list
+        return True, user_input
     else:
-        return not_valid_prompt_message("\n[!][INVALID] product input is not a category in the store.")
+        return False, not_valid_prompt_message("\n[!][INVALID] product input is not a category in the store.")
     
 def validate_type_input(user_input: str) -> bool:
     """

@@ -70,11 +70,11 @@ def main_store_menu():
         if main_menu_options == selection.Store_Main_Menu.BACK:
             break
         elif main_menu_options == selection.Store_Main_Menu.ADD:
-            #For testing, remove after.
-            print("\nUser choosed Add products to shopping cart")
-            input("Press ENTER to keep testing")
+            utils.ask_add_product_shopping_cart()
         elif main_menu_options == selection.Store_Main_Menu.FILTER:
             filter_submenu()
+        elif main_menu_options == selection.Store_Main_Menu.DISPLAY:
+            action.display_shopping_cart_contents() 
         elif main_menu_options == selection.Store_Main_Menu.ORDER:
             #For testing, remove after.
             print("\nUser choosed proceed with payment")
@@ -136,7 +136,6 @@ def display_filtered_action(filtered_products_table):
         if user_action == selection.Inside_Filtering_option.FILTERS:
             break
         elif user_action == selection.Inside_Filtering_option.ADD:
-            #For testing, remove after.
             utils.ask_add_product_shopping_cart()
         elif user_action == selection.Inside_Filtering_option.DISPLAY:
             action.display_shopping_cart_contents()

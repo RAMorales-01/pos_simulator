@@ -1,4 +1,3 @@
-import pos_enums  as selection
 import products as table
 import shopping_cart as add_to
 
@@ -34,7 +33,10 @@ def display_shopping_cart_contents():
     Let the user see the current contents of his/her shopping cart
     during the runtime of the program.
     """
-    print("\nShopping cart contents:")
+    print("\nSHOPPING CART:")
+
+    if not add_to.cart:
+        print("\n============================= EMPTY =============================")
 
     for product_id, info in add_to.cart.items():
         name = info['name'].capitalize()

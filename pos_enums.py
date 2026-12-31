@@ -12,6 +12,7 @@ class Store_Banner_Menu(StrEnum):
 class Store_Main_Menu(StrEnum):
     ADD = "Add products to shopping cart"
     FILTER = "Sort/Filter store products"
+    DISPLAY = "Display shopping cart contents"
     ORDER = "Proceed to payment"
     BACK = "Back to store front"
 

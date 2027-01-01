@@ -98,15 +98,19 @@ def filter_submenu():
         elif filter_menu_options == selection.Filter_Submenu.TYPE:
             valid_category = utils.ask_type_filter()
             
-            if valid_category[0]:
+            if valid_category[0] == True:
                 display_filtered_action(action.sort_by_type(valid_category[1]))
-            elif valid_category[0]:
+            else:
                 print(valid_category[1])
 
         elif filter_menu_options == selection.Filter_Submenu.PRICE:
-            #For testing, remove after.
-            print("\nUser choosed filter by price")
-            input("Press ENTER to keep testing")
+            valid_price_range = utils.ask_product_price_range()
+
+            if valid_price_range[0] == True:
+                display_filtered_action(action.sort_by_price(valid_price_range[1]))
+            else:
+                print(valid_price_range[1])
+                
         elif filter_menu_options == selection.Filter_Submenu.STOCK:
             #For testing, remove after.
             print("\nUser choosed filter by stock")

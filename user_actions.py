@@ -18,6 +18,18 @@ def sort_by_type(selected_type: str) -> list[tuple[str, dict]]:
 
     return filtered_table 
 
+def sort_by_price(selected_price_range: int) -> list[tuple[str, dict]]:
+    """
+    Filters product table by the price range selected by the user.
+    """
+    filtered_table: list[tuple[str, dict]] = []
+
+    for key, value in table.all_products.items():
+        if value['price'] <= selected_price_range and selected_price_range > 0:
+            filtered_table.append((key, value))
+    
+    return filtered_table
+
 def add_to_cart(selected_prod_id: str, selected_quantity: int):
     """
     Adds products to the shopping cart by product id

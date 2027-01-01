@@ -51,7 +51,7 @@ def print_product_table(filtered_products=None):
 
 def get_product_types() -> list:
     """
-    Returns a list with all the type of products for the user
+    Returns a list with all the type of products for the user.
     """
     product_category_list = []
 
@@ -60,6 +60,18 @@ def get_product_types() -> list:
             product_category_list.append(value["type"])
 
     return product_category_list
+
+def get_product_prices() -> list:
+    """
+    Returns a list with all the price of the products for the user.
+    """
+    product_prices_list = []
+
+    for value in table.all_products.values():
+        if "price" in value:
+            product_prices_list.append(value["price"])
+    
+    return product_prices_list
 
 def print_product_types(types: list):
     """
@@ -118,7 +130,7 @@ def get_user_input(prompt: str, user_input: str) -> str:
     print(f"\n{prompt}")
     time.sleep(0.5)
 
-    return input(user_input).strip().lower()  
+    return input(user_input).strip().lower() 
 
 def validate_menu_choice(user_input: str, menu_options: type[StrEnum]) -> bool:
     """
@@ -198,11 +210,11 @@ def validate_integer_input(user_input: str) -> int:
     """
     Validates that the user input is an integer number.
     """
-    if not user_input.isdigit():
-        return not_valid_prompt_message("\n[!][INVALID] quantity must be an integer number.")
+    if not user_input.isdigit() and user_input.isdigit() <= 0:
+        return not_valid_prompt_message("\n[!][INVALID] quantity must be a positive integer number and over zero.")
     else:
-        selected_quantity = int(user_input)
-        return selected_quantity  
+        valid_integer = int(user_input)
+        return valid_integer  
 
 def validate_prod_id(pord_id_input: str) -> bool:
     """
@@ -225,6 +237,19 @@ def validate_prod_stock(prod_id: str, selected_quantity: int) -> bool:
         return True
     else:
         return False
+
+def ask_product_price_range() -> tuple[bool, int]:
+    """
+    Using func get_product_prices as helper method, this func validates that the user input for 
+    'filter by price of product' 
+    matches with the dictionary that contains all products sold by the store.
+    """
+    price_range_input = validate_integer_input(get_user_input("Enter a price max limit for the products.", "Max price of:$ "))
+
+    if isinstance(price_range_input, int):
+        return True, price_range_input
+    else:
+        return False, 0
 
 
         
